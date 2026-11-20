@@ -1,6 +1,6 @@
 layout:
   strategy: grid
-  maxCols: 2
+  maxCols: 3
   maxRows: 2
   # strategy: focus
   # strategy: banner
@@ -28,22 +28,32 @@ widgets:
     type: shell
     order: 10
     refresh: 60
+    center: true
     params:
       command: "task"
 
-  - name: "Stats"
+  - name: "Backlog"
     type: shell
     order: 11
     refresh: 60
+    center: true
     params:
-      command: "task stats"
+      command: "task view backlog"
 
-  - name: "Backlog"
+  - name: "Stats"
     type: shell
     order: 12
     refresh: 60
+    center: true
     params:
-      command: "task view backlog --all"
+      command: "task stats"
+
+  - name: "Diff Tree"
+    type: shell
+    order: 13
+    refresh: 60
+    params:
+      command: "difflux tree"
 
   - name: "MLX Status"
     type: mlx
