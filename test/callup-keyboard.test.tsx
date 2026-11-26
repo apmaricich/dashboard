@@ -157,8 +157,8 @@ describe("useCallup - keyboard navigation", () => {
     // Extract names from display results
     const names = result.current.displayResults.map((r) => r.name);
 
-    // Verify all widgets are present
-    expect(names.length).toBe(9);
+    // Verify all widgets are present (11 entries in the shared registry)
+    expect(names.length).toBe(11);
 
     // Verify alphabetical order
     for (let i = 1; i < names.length; i++) {

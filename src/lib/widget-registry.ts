@@ -8,6 +8,8 @@ import Weather from "../components/widgets/Weather.js";
 import WorkDay from "../components/widgets/WorkDay.js";
 import LiturgicalYearProgress from "../components/widgets/LiturgicalYearProgress.js";
 import DebugWidget from "../components/DebugWidget.js";
+import ImageWidget from "../components/widgets/ImageWidget.js";
+import Shell from "../components/widgets/Shell.js";
 
 export interface WidgetTypeEntry {
   type: string;
@@ -70,6 +72,18 @@ const registry: Record<string, WidgetTypeEntry> = {
     name: "Liturgical Year Progress",
     description: "Liturgical year timeline showing current season position.",
     component: LiturgicalYearProgress,
+  },
+  image: {
+    type: "image",
+    name: "Image",
+    description: "Renders an image from a file path (PNG, JPG, GIF, etc.)",
+    component: ImageWidget,
+  },
+  shell: {
+    type: "shell",
+    name: "Shell",
+    description: "Runs a shell command and displays its output",
+    component: Shell,
   },
 };
 
