@@ -38,6 +38,16 @@ const LITURGICAL_THEMES: Record<string, { colors: { primary: string; border: str
         },
         borderStyle: 'round',
     },
+    ADVENT: {
+        colors: {
+            primary: '#c080d0',
+            border: '#c080d0',
+            text: '#ffffff',
+            background: '#1a0f2e',
+            accent: '#d090e0',
+        },
+        borderStyle: 'round',
+    },
     GREEN: {
         colors: {
             primary: '#80c080',
@@ -377,6 +387,8 @@ export default function liturgicalTheme(context: ThemeContext): Theme {
 
     let liturgicalColor = 'GREEN'; // Default to Ordinary Time (green)
 
+    let seasonName = 'UNKNOWN';
+
     try {
         // Get the calendar for this year
         const calendar = calendarFor(year);
@@ -385,14 +397,24 @@ export default function liturgicalTheme(context: ThemeContext): Theme {
         // Romcal uses UTC dates, so new Date(d.moment) will shift to local time.
         // String matching on the YYYY-MM-DD prefix avoids this timezone issue.
         const targetDateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-        const dayObj = calendar.find((d: { moment: string }) => d.moment.startsWith(targetDateStr));
+        const dayObj = calendar.find((d: { moment: string }) => d.moment.startsWith(targetDateStr)) as any;
 
         if (dayObj) {
             // Romcal provides liturgicalColor directly in data.meta
             liturgicalColor = dayObj.data?.meta?.liturgicalColor?.key || liturgicalColor;
+            seasonName = dayObj.data?.season?.value || seasonName;
         }
     } catch (err) {
         console.warn('liturgicalTheme: could not determine liturgical color, defaulting to green');
+    }
+
+    // Advent uses its own deep purple background, distinct from Lenten purple
+    if (liturgicalColor === 'PURPLE' && seasonName === 'Advent') {
+        return {
+            id: 'liturgical',
+            colors: LITURGICAL_THEMES.ADVENT.colors,
+            borderStyle: LITURGICAL_THEMES.ADVENT.borderStyle,
+        };
     }
 
     const subTheme = LITURGICAL_THEMES[liturgicalColor] || LITURGICAL_THEMES.GREEN;

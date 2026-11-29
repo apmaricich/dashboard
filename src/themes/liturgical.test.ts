@@ -1,10 +1,11 @@
 import { describe, test, expect, vi, beforeEach } from "vitest";
 
 // Mock romcal before importing the module under test
+let mockDayObj: any = null;
 vi.mock("romcal", () => ({
   calendarFor: () => {
     return {
-      find: () => null,
+      find: () => mockDayObj,
     };
   },
 }));
@@ -39,5 +40,31 @@ describe("liturgical theme", () => {
     const theme2 = liturgicalTheme({ date: new Date(2024, 6, 15) });
     expect(theme1.id).toBe(theme2.id);
     expect(theme1.borderStyle).toBe(theme2.borderStyle);
+  });
+
+  test("advent uses deep purple background", () => {
+    mockDayObj = {
+      data: {
+        meta: { liturgicalColor: { key: "PURPLE" } },
+        season: { value: "Advent" },
+      },
+    };
+    const theme = liturgicalTheme({ date: new Date(2024, 11, 15) });
+    expect(theme.id).toBe("liturgical");
+    expect(theme.colors.background).toBe("#1a0f2e");
+    expect(theme.colors.primary).toBe("#c080d0");
+  });
+
+  test("lent uses regular purple background (not advent)", () => {
+    mockDayObj = {
+      data: {
+        meta: { liturgicalColor: { key: "PURPLE" } },
+        season: { value: "Lent" },
+      },
+    };
+    const theme = liturgicalTheme({ date: new Date(2024, 2, 15) });
+    expect(theme.id).toBe("liturgical");
+    expect(theme.colors.background).toBe("#100a1a");
+    expect(theme.colors.primary).toBe("#c080d0");
   });
 });
