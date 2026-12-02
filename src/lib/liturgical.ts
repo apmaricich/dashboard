@@ -35,7 +35,19 @@ function normalizeRank(type: string): LiturgicalInfo['rank'] {
   return 'Weekday';
 }
 
-function normalizeSeason(type: string, name: string): string {
+function normalizeSeason(type: string, name: string, seasonValue?: string): string {
+  // Prefer the structured season value from romcal when available
+  if (seasonValue) {
+    const s = seasonValue.toLowerCase();
+    if (s.includes('advent')) return 'Advent';
+    if (s.includes('christmas')) return 'Christmas';
+    if (s.includes('epiphany')) return 'Epiphany';
+    if (s.includes('lent')) return 'Lent';
+    if (s.includes('easter') || s.includes('holy week') || s.includes('palm')) return 'Easter';
+    if (s.includes('trinity') || s.includes('pentecost')) return 'Pentecost';
+    return 'Ordinary Time';
+  }
+  // Fallback: type/name heuristic
   if (type.includes('Advent')) return 'Advent';
   if (type.includes('Christmas')) return 'Christmas';
   if (type.includes('Epiphany')) return 'Epiphany';
@@ -75,7 +87,7 @@ export function getLiturgicalInfo(date?: Date): LiturgicalInfo {
       date: d,
       name: romcalDay.name,
       rank: normalizeRank(romcalDay.type),
-      season: normalizeSeason(romcalDay.type, romcalDay.name),
+      season: normalizeSeason(romcalDay.type, romcalDay.name, romcalDay.data?.season?.value),
       color: romcalDay.data?.meta?.liturgicalColor?.key ?? 'green',
     };
   } catch (_e) {

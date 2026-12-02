@@ -88,9 +88,9 @@ describe("seasonal theme", () => {
     }
   });
 
-  test("winter has dashed border style", () => {
+  test("winter has classic border style", () => {
     const theme = seasonalTheme({ date: new Date(2024, 0, 15) });
-    expect(theme.borderStyle).toBe("dashed");
+    expect(theme.borderStyle).toBe("classic");
   });
 
   test("non-winter seasons have single border style", () => {

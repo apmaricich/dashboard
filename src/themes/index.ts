@@ -22,6 +22,20 @@ export interface ThemeColors {
 }
 
 /**
+ * Border styles supported by @mishieck/ink-titled-box.
+ * Anything outside this set crashes the TitledBox render.
+ */
+export type BorderStyle =
+  | 'arrow'
+  | 'bold'
+  | 'classic'
+  | 'double'
+  | 'doubleSingle'
+  | 'round'
+  | 'single'
+  | 'singleDouble';
+
+/**
  * Complete theme definition including colors and styling properties.
  */
 export interface Theme {
@@ -29,8 +43,8 @@ export interface Theme {
   id: string;
   /** Color palette for the theme */
   colors: ThemeColors;
-  /** CSS border style (e.g., 'solid', 'dashed', 'none') */
-  borderStyle: string;
+  /** Border style passed to TitledBox (must be a supported name) */
+  borderStyle: BorderStyle;
 }
 
 /**

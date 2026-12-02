@@ -259,6 +259,34 @@ describe("getLiturgicalInfo", () => {
     const info = getLiturgicalInfo(new Date(2024, 0, 1));
     expect(info.color).toBe("purple");
   });
+
+  test("prefers structured season value over type for a weekday feria in Advent", () => {
+    mockCalendar = [
+      {
+        moment: "2026-12-02T00:00:00.000Z",
+        name: "Wednesday of the 1st week of Advent",
+        type: "FERIA",
+        data: { season: { value: "Advent" } },
+      },
+    ];
+
+    const info = getLiturgicalInfo(new Date(2026, 11, 2));
+    expect(info.season).toBe("Advent");
+  });
+
+  test("falls back to Ordinary Time for weekday feria missing season value", () => {
+    mockCalendar = [
+      {
+        moment: "2026-12-02T00:00:00.000Z",
+        name: "Wednesday of the 1st week of Advent",
+        type: "FERIA",
+        data: {},
+      },
+    ];
+
+    const info = getLiturgicalInfo(new Date(2026, 11, 2));
+    expect(info.season).toBe("Ordinary Time");
+  });
 });
 
 describe("liturgicalYear", () => {

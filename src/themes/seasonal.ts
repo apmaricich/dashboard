@@ -27,7 +27,7 @@ const SEASONAL_THEMES: Record<string, Theme> = {
       background: '#000000',
       accent: '#50e5ff',
     },
-    borderStyle: 'dashed',
+    borderStyle: 'classic',
   },
   spring: {
     id: 'seasonal-spring',

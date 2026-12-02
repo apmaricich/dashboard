@@ -35,7 +35,17 @@ function normalizeRank(type: string): "Solemnity" | "Feast" | "Memorial" | "Opti
   return "Weekday";
 }
 
-function normalizeSeason(type: string, name: string): string {
+function normalizeSeason(type: string, name: string, seasonValue?: string): string {
+  if (seasonValue) {
+    const s = seasonValue.toLowerCase();
+    if (s.includes("advent")) return "Advent";
+    if (s.includes("christmas")) return "Christmas";
+    if (s.includes("epiphany")) return "Epiphany";
+    if (s.includes("lent")) return "Lent";
+    if (s.includes("easter") || s.includes("holy week") || s.includes("palm")) return "Easter";
+    if (s.includes("trinity") || s.includes("pentecost")) return "Pentecost";
+    return "Ordinary Time";
+  }
   if (type.includes("Advent")) return "Advent";
   if (type.includes("Christmas")) return "Christmas";
   if (type.includes("Epiphany")) return "Epiphany";
@@ -128,7 +138,7 @@ export async function getCurrentOffice(date?: Date): Promise<OfficeData> {
     const days = calendarFor(year);
     const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
 
-    const today = days.find(
+    const today: any = days.find(
       (d: any) =>
         d.moment &&
         d.moment.startsWith(todayStr)
@@ -138,7 +148,7 @@ export async function getCurrentOffice(date?: Date): Promise<OfficeData> {
       liturgyInfo = {
         name: today.name,
         rank: normalizeRank(today.type),
-        season: normalizeSeason(today.type, today.name),
+        season: normalizeSeason(today.type, today.name, today.data?.season?.value),
         color: today.data?.meta?.liturgicalColor?.key ?? "green",
       };
     }

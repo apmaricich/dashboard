@@ -93,7 +93,7 @@ const FoundationWidget = ({
   return (
     <WidgetContext.Provider value={contextValue}>
       <TitledBox
-        borderStyle={theme.borderStyle as never}
+        borderStyle={theme.borderStyle}
         borderColor={theme.colors.border}
         titles={[config.name]}
         height={layout.height}

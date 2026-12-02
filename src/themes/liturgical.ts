@@ -1,5 +1,5 @@
 import { calendarFor } from 'romcal';
-import type { Theme, ThemeContext } from './index.js';
+import type { Theme, ThemeContext, BorderStyle } from './index.js';
 
 /**
  * Liturgical color sub-themes.
@@ -7,7 +7,7 @@ import type { Theme, ThemeContext } from './index.js';
  * for that liturgical color, replacing the entire values in the final
  * theme output.
  */
-const LITURGICAL_THEMES: Record<string, { colors: { primary: string; border: string; text: string; background: string; accent: string }; borderStyle: string }> = {
+const LITURGICAL_THEMES: Record<string, { colors: { primary: string; border: string; text: string; background: string; accent: string }; borderStyle: BorderStyle }> = {
     RED: {
         colors: {
             primary: '#e05555',
